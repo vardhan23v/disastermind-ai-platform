@@ -1,0 +1,149 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Portfolio Sitemap — Visual</title>
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      background: #0b0f19;
+      color: #e2e8f0;
+      font-family: system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      min-height: 100vh;
+      padding: 40px 24px;
+    }
+
+    h1 {
+      font-size: 1.5rem;
+      font-weight: 600;
+      color: #f1f5f9;
+      margin-bottom: 48px;
+      text-align: center;
+      max-width: 640px;
+      line-height: 1.4;
+    }
+
+    .flow {
+      display: flex;
+      align-items: center;
+      gap: 0;
+      flex-wrap: wrap;
+      justify-content: center;
+      margin-bottom: 56px;
+    }
+
+    .box {
+      background: #1e293b;
+      border: 1px solid #334155;
+      border-radius: 12px;
+      padding: 28px 24px 20px;
+      width: 180px;
+      text-align: center;
+      position: relative;
+    }
+
+    .box .page-name {
+      font-size: 1.1rem;
+      font-weight: 700;
+      color: #38bdf8;
+      margin-bottom: 10px;
+    }
+
+    .box .purpose {
+      font-size: 0.8rem;
+      color: #94a3b8;
+      line-height: 1.5;
+    }
+
+    .arrow {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      width: 48px;
+      flex-shrink: 0;
+    }
+
+    .arrow svg {
+      width: 32px;
+      height: 32px;
+      stroke: #475569;
+      fill: none;
+      stroke-width: 2;
+    }
+
+    .cta-footer {
+      background: #1e293b;
+      border: 1px solid #334155;
+      border-radius: 10px;
+      padding: 16px 32px;
+      text-align: center;
+    }
+
+    .cta-footer .label {
+      font-size: 0.75rem;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: #64748b;
+      margin-bottom: 6px;
+    }
+
+    .cta-footer .action {
+      font-size: 1rem;
+      font-weight: 600;
+      color: #facc15;
+    }
+  </style>
+</head>
+<body>
+
+  <h1>I build production-grade AI emergency-response dashboards<br>that turn chaos into coordinated action for public-safety teams.</h1>
+
+  <div class="flow">
+
+    <div class="box">
+      <div class="page-name">Hero</div>
+      <div class="purpose">States the claim in the headline so visitors know what I do within 3 seconds.</div>
+    </div>
+
+    <div class="arrow">
+      <svg viewBox="0 0 24 24"><path d="M5 12h14M13 5l7 7-7 7" stroke-linecap="round" stroke-linejoin="round"/></svg>
+    </div>
+
+    <div class="box">
+      <div class="page-name">Work</div>
+      <div class="purpose">Showcases DisasterMind AI as proof that I deliver what the claim promises.</div>
+    </div>
+
+    <div class="arrow">
+      <svg viewBox="0 0 24 24"><path d="M5 12h14M13 5l7 7-7 7" stroke-linecap="round" stroke-linejoin="round"/></svg>
+    </div>
+
+    <div class="box">
+      <div class="page-name">About</div>
+      <div class="purpose">One short credibility paragraph so the work is trusted — who built it and why.</div>
+    </div>
+
+    <div class="arrow">
+      <svg viewBox="0 0 24 24"><path d="M5 12h14M13 5l7 7-7 7" stroke-linecap="round" stroke-linejoin="round"/></svg>
+    </div>
+
+    <div class="box">
+      <div class="page-name">Contact</div>
+      <div class="purpose">Single CTA driving the one action — one form, one button, no competing links.</div>
+    </div>
+
+  </div>
+
+  <div class="cta-footer">
+    <div class="label">One Action</div>
+    <div class="action">Book a 15-minute call via the contact form</div>
+  </div>
+
+</body>
+</html>
