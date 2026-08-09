@@ -1,32 +1,79 @@
-# React + TypeScript + Vite
+# DisasterMind AI
 
-This template provides a minimal setup to get React working in Vite with HMR and some Oxlint rules.
+**Multi-agent emergency response platform** — 10 specialized AI agents collaborate in real time to help governments, rescue teams, hospitals, and citizens make life-saving decisions during a disaster.
 
-Currently, two official plugins are available:
+Built as a deterministic, browser-only React + TypeScript simulation. Zero external APIs, zero backend, zero surprises during a live demo.
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Oxc](https://oxc.rs)
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/)
+## Quick Start
 
-## React Compiler
-
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
-
-## Expanding the Oxlint configuration
-
-If you are developing a production application, we recommend enabling type-aware lint rules by installing `oxlint-tsgolint` and editing `.oxlintrc.json`:
-
-```json
-{
-  "$schema": "./node_modules/oxlint/configuration_schema.json",
-  "plugins": ["react", "typescript", "oxc"],
-  "options": {
-    "typeAware": true
-  },
-  "rules": {
-    "react/rules-of-hooks": "error",
-    "react/only-export-components": ["warn", { "allowConstantExport": true }]
-  }
-}
+```bash
+npm install
+npm run dev
 ```
 
-See the [Oxlint rules documentation](https://oxc.rs/docs/guide/usage/linter/rules) for the full list of rules and categories.
+Open [http://localhost:5173/](http://localhost:5173/) and click **⚡ Simulate Cyclone** to run the full 2.5-minute scripted demo.
+
+## Architecture
+
+```
+src/
+  agents/        — 10 pure agent functions, one per file
+  simulation/    — tick engine, seeded RNG, event bus, scripted timeline
+  components/    — Dashboard panels, Map layers, UI primitives
+  features/      — MissionControl (main dashboard), CitizenPortal
+  types/         — shared interfaces, discriminated unions
+  data/          — mock GeoJSON, hospitals, shelters, road graph
+  utils/         — geo math, formatting, seeded random
+```
+
+### The 10 Agents
+
+| # | Agent | Role |
+|---|-------|------|
+| 1 | Weather Intelligence | Cyclone track, rainfall, severity scoring |
+| 2 | Flood Prediction | Depth per zone, spread polygons, road flooding |
+| 3 | Emergency Resource | Hospital/ambulance capacity tracking |
+| 4 | Smart Evacuation | Route calculation with live flood rerouting |
+| 5 | Satellite Vision | Before/after damage detection |
+| 6 | Social Media Intelligence | Geolocated incident pins from simulated posts |
+| 7 | Call Prioritization | SOS triage with urgency scoring |
+| 8 | Shelter Recommendation | Best-match shelter with occupancy tracking |
+| 9 | Decision Support (Chief AI) | Ranked recommendations with Approve/Modify/Reject |
+| 10 | Government Report | Auto-generated SITREP with PDF export |
+
+### Simulation Engine
+
+- **Deterministic & seeded** — same seed produces identical demo every run
+- **Tick-based** — 1 tick = 5 simulated minutes
+- **Scripted timeline** — 2.5-minute cyclone scenario with escalating events
+- **Human-in-the-loop** — Chief AI recommendations require explicit approval
+
+## Demo Script
+
+| Time | Event |
+|------|-------|
+| 0:00 | Cyclone appears offshore; alert Yellow |
+| 0:20 | Heavy rain; river rises; alert → Orange |
+| 0:40 | Flood polygons expand; first SOS pins |
+| 1:00 | Ring Road floods; evacuation reroutes |
+| 1:20 | Hospital A at 90%; Chief AI recommends evacuation |
+| 1:40 | Ambulances deploy; Shelter 4 opens |
+| 2:00 | Bridge collapse; alert → Red |
+| 2:20 | Rain eases; 340 rescued |
+| 2:30 | Generate SITREP → PDF |
+
+## Tech Stack
+
+- **React 19 + TypeScript** (strict mode, zero `any`)
+- **Vite** — dev server and build
+- **Leaflet + React-Leaflet** — digital twin map
+- **Zustand** — simulation state management
+- **Recharts** — analytics and charts
+- **html2canvas + jsPDF** — SITREP PDF export
+
+## Code Quality
+
+- TypeScript strict mode — no `any`, no `@ts-ignore`
+- ESLint + Prettier — zero warnings
+- Agents are pure functions of `(worldState, tick) → AgentMessage[]`
+- All state mutation confined to the simulation store
